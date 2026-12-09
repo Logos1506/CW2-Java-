@@ -2,16 +2,7 @@ package rankmatch.model;
 
 import java.util.Optional;
 
-/**
- * The thirteen card ranks: A, 2-10, J, Q, K.
- *
- * <p>WALKTHROUGH: Like {@link Suit}, this is an enum so only valid ranks can exist.
- * Each rank stores two pieces of text:
- * <ul>
- *   <li>a short <b>symbol</b> - what the player types in ("A", "10", "K")</li>
- *   <li>a long <b>display name</b> - what we print ("Ace", "10", "King")</li>
- * </ul>
- */
+/** The thirteen card ranks: A, 2-10, J, Q, K. */
 public enum Rank {
     ACE("A", "Ace"),
     TWO("2", "2"),
@@ -35,37 +26,29 @@ public enum Rank {
         this.displayName = displayName;
     }
 
-    /** @return short symbol, e.g. "A", "10", "K" */
     public String getSymbol() {
         return symbol;
     }
 
-    /** @return long name, e.g. "Ace", "King", "7" */
     public String getDisplayName() {
         return displayName;
     }
 
     /**
-     * Converts what the user typed into a Rank.
+     * Parses a rank symbol such as "a", "10" or "K" (case-insensitive).
      *
-     * <p>WALKTHROUGH: This returns an {@link Optional} instead of throwing an
-     * exception or returning null. Optional forces the caller to handle the
-     * "invalid input" case explicitly - the console code checks isPresent()
-     * and re-prompts the user if the rank was not recognised.
-     *
-     * @param text user text such as "a", "10" or "k"
-     * @return the rank, or empty if the text is null or not a valid symbol
+     * @return the rank, or empty if the text is not a valid symbol
      */
     public static Optional<Rank> fromSymbol(String text) {
-        if (text == null) {               // defensive: never crash on null input
+        if (text == null) {
             return Optional.empty();
         }
-        String t = text.trim();           // ignore accidental spaces, e.g. " k "
-        for (Rank r : values()) {         // values() = all 13 ranks, in order
-            if (r.symbol.equalsIgnoreCase(t)) { // case-insensitive, so "k" == "K"
+        String t = text.trim();
+        for (Rank r : values()) {
+            if (r.symbol.equalsIgnoreCase(t)) {
                 return Optional.of(r);
             }
         }
-        return Optional.empty();          // nothing matched -> invalid rank
+        return Optional.empty();
     }
 }

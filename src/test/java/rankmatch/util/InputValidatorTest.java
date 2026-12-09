@@ -4,10 +4,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-/**
- * WALKTHROUGH: Tests that every kind of bad input (null, empty, spaces, letters,
- * decimals, out-of-range, huge numbers) is rejected without throwing an exception.
- */
 class InputValidatorTest {
 
     @Test
@@ -19,8 +15,8 @@ class InputValidatorTest {
 
     @Test
     void rejectsBadIntegers() {
-        for (String s : new String[] {null, "", "  ", "abc", "1.5", "0", "5", "-1", "1e3", "99999999999999",
-                "3 4", "٣"}) {
+        for (String s : new String[] { null, "", "  ", "abc", "1.5", "0", "5", "-1", "1e3", "99999999999999",
+                "3 4", "٣" }) {
             assertTrue(InputValidator.parseIntInRange(s, 1, 4).isEmpty(), "should reject: " + s);
         }
     }

@@ -13,13 +13,6 @@ import rankmatch.model.Suit;
 import rankmatch.model.TurnResult;
 import rankmatch.model.TurnSetup;
 
-/**
- * WALKTHROUGH: Tests the dealing loop and the probability maths.
- * Deck.fromCards(...) builds a deck in an exact order, so we know precisely when
- * the matches will appear and can check the engine stops at the right card.
- * The simulation test plays 20,000 turns and checks the real average lands
- * close to the theoretical average - proving the maths and the code agree.
- */
 class TurnEngineAndProbabilityTest {
     private final TurnEngine engine = new TurnEngine();
     private final ProbabilityService prob = new ProbabilityService();

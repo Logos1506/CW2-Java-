@@ -12,12 +12,6 @@ import rankmatch.model.Suit;
 import rankmatch.model.TurnResult;
 import rankmatch.model.TurnSetup;
 
-/**
- * WALKTHROUGH: Tests the scoring formula |guess - dealt| / matches (rounded to 1 d.p.),
- * the %.1f formatting, and the winner/tie logic.
- * Each assertEquals compares the expected value with the actual value; the third
- * argument (1e-9) is a tolerance, because doubles shouldn't be compared exactly.
- */
 class ScoreCalculatorTest {
 
     @Test

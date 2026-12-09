@@ -9,11 +9,6 @@ import org.junit.jupiter.api.Test;
 import rankmatch.model.Rank;
 import rankmatch.model.TurnSetup;
 
-/**
- * WALKTHROUGH: Tests the automated player - name detection, the expected-value
- * guess (k x 53 / 5), and that 2000 random setups are ALL valid while still
- * covering every match count (3) and every rank (13).
- */
 class ComputerPlayerTest {
 
     @Test

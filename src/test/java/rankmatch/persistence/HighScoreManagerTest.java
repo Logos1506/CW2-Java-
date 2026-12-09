@@ -10,14 +10,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/**
- * WALKTHROUGH: Tests sorting, top-5 truncation, saving/reloading, and robustness
- * against missing, corrupt or unwritable files.
- */
 class HighScoreManagerTest {
 
-    // @TempDir: JUnit creates a fresh empty folder for each test and deletes it
-    // afterwards, so these tests never touch the real high-score files.
     @TempDir
     Path dir;
 
@@ -31,7 +25,7 @@ class HighScoreManagerTest {
     @Test
     void sortsDescendingAndKeepsTopFive() {
         HighScoreManager m = new HighScoreManager(dir);
-        double[] scores = {1.0, 9.5, 3.0, 7.0, 2.0, 8.0, 4.0};
+        double[] scores = { 1.0, 9.5, 3.0, 7.0, 2.0, 8.0, 4.0 };
         for (int i = 0; i < scores.length; i++) {
             assertTrue(m.addScore(3, "P" + i, scores[i]));
         }
@@ -63,8 +57,6 @@ class HighScoreManagerTest {
         assertEquals("First", m.getTop(2).get(0).getName());
     }
 
-    // Simulates restarting the program: save with one manager, then create a
-    // NEW manager on the same folder and check it loads the same scores.
     @Test
     void persistsAcrossRestart() {
         HighScoreManager m = new HighScoreManager(dir);
@@ -80,7 +72,6 @@ class HighScoreManagerTest {
         assertEquals("Alice", top.get(1).getName());
     }
 
-    // Writes a file full of bad lines on purpose; only the 2 good lines should load.
     @Test
     void corruptLinesAreSkippedWithoutCrashing() throws IOException {
         Files.write(dir.resolve("highscores_3.txt"),
@@ -95,7 +86,7 @@ class HighScoreManagerTest {
 
     @Test
     void binaryGarbageFileDoesNotCrash() throws IOException {
-        Files.write(dir.resolve("highscores_4.txt"), new byte[] {(byte) 0xff, (byte) 0xfe, 0x00, (byte) 0xc3, 0x28});
+        Files.write(dir.resolve("highscores_4.txt"), new byte[] { (byte) 0xff, (byte) 0xfe, 0x00, (byte) 0xc3, 0x28 });
         HighScoreManager m = assertDoesNotThrow(() -> new HighScoreManager(dir));
         assertTrue(m.getTop(4).isEmpty());
     }
@@ -110,7 +101,7 @@ class HighScoreManagerTest {
     @Test
     void saveFailureReturnsFalseAndKeepsInMemory() throws IOException {
         Path blocker = dir.resolve("notADir");
-        Files.write(blocker, new byte[] {1});
+        Files.write(blocker, new byte[] { 1 });
         HighScoreManager m = new HighScoreManager(blocker); // "directory" is actually a file
         assertFalse(m.addScore(2, "X", 1.0));
         assertEquals(1, m.getTop(2).size());
