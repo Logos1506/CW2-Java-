@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# Runtime data written when the game is played from the project folder
+highscores_*.txt
+highscores_*.txt.tmp
+
+# Salesforce extension cache (not part of this project)
+.sf/
+
+# IDE / OS files
+.idea/
+.vscode/
+.kiro/
+*.iml
+.classpath
+.project
+.settings/
+Thumbs.db
