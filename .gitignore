@@ -5,13 +5,11 @@ target/
 highscores_*.txt
 highscores_*.txt.tmp
 
-# Salesforce extension cache (not part of this project)
-.sf/
+
 
 # IDE / OS files
 .idea/
 .vscode/
-.kiro/
 *.iml
 .classpath
 .project
